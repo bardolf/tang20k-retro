@@ -15,6 +15,7 @@ Jádra jsou [NanoMig](https://github.com/MiSTle-Dev/NanoMig) (Amiga) a [C64Nano]
 | [`drzak/`](drzak/) | 3D tisknutelný držák obou desek (OpenSCAD, STL, náhledy) |
 | [`hello/`](hello/) | první test desky: běžící světlo na LEDkách, přeložené otevřeným toolchainem |
 | [`firmware/pico/microUSB-OTG.patch`](firmware/pico/microUSB-OTG.patch) | úprava FPGA-Companion pro USB přes vlastní micro-USB port Pica (OTG redukce) |
+| [`test/gamepad.py`](test/gamepad.py) | test gamepadu na Linuxu: pozná ho firmware Pica? A živě páčky a tlačítka |
 | [`hry/amiga/adf/README.md`](hry/amiga/adf/README.md) | volně dostupné diskety pro Amigu vhodné pro děti |
 
 ## Co v repozitáři není
