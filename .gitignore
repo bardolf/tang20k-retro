@@ -1,0 +1,17 @@
+# Velke archivy AGS (desitky GB) - necommitovat
+hry/amiga/ags/
+# Mezivysledky prekladu hello world
+hello/*.json
+# Výstup překladu hello world (vyrobí build.sh)
+hello/*.fs
+# ROM (Kickstart, C64): chráněné autorským právem
+roms/
+# Nástroje (OSS CAD Suite apod., GB): stáhnou se znovu
+tools/
+# Hry: velké a většinou jen pro vlastní použití; popisy her zůstávají
+hry/**
+!hry/**/
+!hry/**/README.md
+# Stažené firmware: stáhne se znovu podle NAVOD.md; vlastní patch zůstává
+firmware/**/*.uf2
+firmware/**/*.fs

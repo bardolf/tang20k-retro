@@ -1,0 +1,13 @@
+diff --git i/src/rp2040/tusb_config.h w/src/rp2040/tusb_config.h
+index 7f21f73..aa6370c 100644
+--- i/src/rp2040/tusb_config.h
++++ w/src/rp2040/tusb_config.h
+@@ -41,7 +41,7 @@
+ #else   
+ // change to 0 if using on-board native micro USB
+ // change to 1 if using pico-pio-usb as host controller for raspberry rp2040
+-#define CFG_TUH_RPI_PIO_USB   1
++#define CFG_TUH_RPI_PIO_USB   0
+ #endif
+ 
+ #define BOARD_TUH_RHPORT      CFG_TUH_RPI_PIO_USB
