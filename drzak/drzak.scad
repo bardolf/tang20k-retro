@@ -1,7 +1,7 @@
 // Držák Tang Nano 20K + Raspberry Pi Pico. Rozměry v mm.
 // Desky leží součástkami nahoru ve výšce H nad základnou, dupont kabely visí pod nimi
 // a k pinům je přístup ze stran. Desky drží plastové překlady na šroubech M3 × 10
-// (přímo do plastu, jako u displeje v absolventské práci).
+// do zatavovacích matic ve sloupcích (stejné jako u krabičky v absolventské práci).
 //
 // Tang: zespodu ho nesou 4 malé opěrky v rozích (tam nejsou piny ani konektory),
 //       shora ho drží překlad přes připájené piny č. 3 vedle FPGA a překlad přes HDMI.
@@ -17,11 +17,14 @@ H = 23;              // spodek desek nad základnou: lišta 2,5 + dupont 14 + oh
 zakl_t = 3;          // tloušťka základny
 zakl_R = 4;
 vule = 0.4;          // mezera mezi sloupkem a hranou desky (u hrany visí dupont)
-sl = 6.8;            // šířka sloupků napříč deskou
-sroub_d = 2.6;       // díra v sloupku pro M3 přímo do plastu
+sl = 9;              // šířka sloupků, jako u krabičky měřiče (kolem matice zbude 2,2 mm stěny)
+// zatavovací matice M3: Olimex NUT-M3-SINK, vnější průměr 5, délka 6,5
+vlozka = 4.6;        // průměr díry, vyzkoušeno tiskem u krabičky měřiče
+vlozka_h = 8;        // hloubka díry (rezerva na vytlačený plast)
+vlozka_vule = 0.5;   // vybrání zespodu překladu: matice nebo vytlačený plast smí o tolik vyčnívat
 sroub_volna = 3.4;   // díra v překladu
 hlava_d = 6.4;       // zahloubení pro hlavu šroubu
-pod_hlavou = 3.5;    // kolik plastu zůstane pod hlavou: šroub M3 × 10 jde ~6 mm do sloupku
+pod_hlavou = 3.5;    // kolik plastu zůstane pod hlavou: šroub M3 × 10 jde ~6 mm do matice
 nosnik_t = 3.5;      // tloušťka horní části překladu
 lista_h = 2.5;       // plastová lišta pinů pod deskou
 
@@ -56,7 +59,7 @@ p_stisk = 0.3;
 p_oblouk = 4.5;              // micro-USB je vysoký asi 3
 
 // ---- rozmístění: Pico vedle Tangu, otočené (USB na stejné straně jako HDMI) ----
-mezera = 16;                 // mezi hranami desek, vejdou se sloupky obou
+mezera = 20;                 // mezi hranami desek, vejdou se sloupky obou
 pY0 = tW + mezera;
 pX0 = tL/2 + pL/2;           // USB Pica na X = pX0, druhý konec na pX0 - pL
 module na_pico() translate([pX0, pY0, 0]) mirror([1,0,0]) children();   // Pico: x podél od USB
@@ -69,7 +72,7 @@ module kvadr(x, y, z) translate([x[0],y[0],z[0]]) cube([x[1]-x[0], y[1]-y[0], z[
 // ================= základna =================
 module sloupek(x, vyska, sroub_x=undef) difference() {
   kvadr(x, [-vule-sl, -vule], [-0.01, vyska]);
-  if (sroub_x != undef) translate([sroub_x, -vule-sl/2, vyska-9]) cylinder(d=sroub_d, h=10);
+  if (sroub_x != undef) translate([sroub_x, -vule-sl/2, vyska-vlozka_h]) cylinder(d=vlozka, h=vlozka_h+1);
 }
 module operka(x) {   // malá polička pod roh desky, zespodu zkosená (tiskne se bez podpor)
   hull() {
@@ -80,12 +83,12 @@ module operka(x) {   // malá polička pod roh desky, zespodu zkosená (tiskne s
 module tang_sloupky() zrcadlo_y(tW) {
   sloupek([-4, 1.15], H);                                       // u USB-C, jen opěrka
   operka(t_oper_usb);
-  sloupek([t_pin_x(3)-3.4, t_pin_x(3)+3.4], H+tT+t_pin_nad-t_cip_stisk, t_pin_x(3));
-  sloupek([47.5, 54.0], H+tT-t_hdmi_stisk, 50.75);              // u HDMI: opěrka + šroub
+  sloupek([t_pin_x(3)-sl/2, t_pin_x(3)+sl/2], H+tT+t_pin_nad-t_cip_stisk, t_pin_x(3));
+  sloupek([54-sl, 54], H+tT-t_hdmi_stisk, 54-sl/2);              // u HDMI: opěrka + šroub
   operka(t_oper_hdmi);
 }
 module pico_sloupky() na_pico() {
-  zrcadlo_y(pW) for (x=[2, pL-2]) sloupek([x-3.5, x+3.5], H+pT-p_stisk, x);
+  zrcadlo_y(pW) for (x=[2, pL-2]) sloupek([x-sl/2, x+sl/2], H+pT-p_stisk, x);
   for (d=p_diry) {
     dy = d.y < pW/2 ? 1 : -1;        // spodní část posunutá dovnitř desky, od pinů pryč
     dx = d.x < pL/2 ? -0.5 : 0.5;
@@ -117,17 +120,18 @@ module preklad(w, x, cap_x, sroub_x, z_dotyk, z_oblouk, dotyk_y, vyrezy=[]) {
       for (v=vyrezy) kvadr(v[0], v[1], v[2]);
       translate([sroub_x, -vule-sl/2, z_dotyk-1]) {
         cylinder(d=sroub_volna, h=30);
+        cylinder(d=6, h=1+vlozka_vule);
         translate([0,0,1+pod_hlavou]) cylinder(d=hlava_d, h=30);
       }
     }
   }
 }
-module preklad_tang_cip() preklad(tW, [t_cip_x[0], t_cip_x[1]], [t_pin_x(3)-3.4, t_pin_x(3)+3.4], t_pin_x(3),
+module preklad_tang_cip() preklad(tW, [t_cip_x[0], t_cip_x[1]], [t_pin_x(3)-sl/2, t_pin_x(3)+sl/2], t_pin_x(3),
   H+tT+t_pin_nad, H+tT+t_cip_oblouk, [0, t_roh_y-0.2]);
-module preklad_tang_hdmi() preklad(tW, t_hdmi_x, [47.5, 54.0], 50.75,
+module preklad_tang_hdmi() preklad(tW, t_hdmi_x, [54-sl, 54], 54-sl/2,
   H+tT, H+tT+t_hdmi_oblouk, [0, t_roh_y],
   vyrezy=[[[t_hdmi_x[0]-1, t_hdmi_tlak[0]], [-vule-0.01, t_roh_y+0.01], [H+tT-1, H+tT+t_pin_nad+1]]]);   // nad 20. pinem
-module preklad_pico_lok() preklad(pW, p_x, [-1.5, 5.5], 2,
+module preklad_pico_lok() preklad(pW, p_x, [2-sl/2, 2+sl/2], 2,
   H+pT, H+pT+p_oblouk, [0, p_tlak[1]],
   vyrezy=[[[p_x[0]-1, p_x[1]+1], [-vule-0.01, p_tlak[0]], [H+pT-1, H+pT+2.5]],        // nad piny
           [[0.9, 3.1], [3.7, 5.9], [H+pT-1, H+pT+0.8]]]);                               // špička kolíku
@@ -175,4 +179,4 @@ if (dil=="preklad_tang_cip") na_podlozku(H+tT+t_cip_oblouk+nosnik_t) preklad_tan
 if (dil=="preklad_tang_hdmi") na_podlozku(H+tT+t_hdmi_oblouk+nosnik_t) preklad_tang_hdmi();
 if (dil=="preklad_pico") na_podlozku(H+pT+p_oblouk+nosnik_t) preklad_pico_lok();
 // zkouška: roh základny u USB-C Tangu s opěrkami a sloupky překladu přes piny č. 3
-if (dil=="zkouska") translate([0,0,zakl_t]) intersection() { zakladna(); kvadr([-8, 13], [-vule-sl-3, tW+vule+sl+3], [-zakl_t-1, 40]); }
+if (dil=="zkouska") translate([0,0,zakl_t]) intersection() { zakladna(); kvadr([-8, 13], [-vule-sl-3, tW+vule+sl+0.8], [-zakl_t-1, 40]); }

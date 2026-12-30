@@ -20,7 +20,8 @@ Rozměry Tangu jsou z oficiálního výkresu (`docs/pinout/tang_nano_20k_rozmery
 | `preklad_pico.stl` | 2 | dtto |
 | `zkouska.stl` | – | jen roh základny u USB-C Tangu: rychlý tisk na vyzkoušení opěrek |
 
-Šrouby: 8× M3 × 10 s hlavou do průměru 6 mm, šroubují se přímo do plastu (díry 2,6 mm).
+Šrouby: 8× M3 × 10 s hlavou do průměru 6 mm.
+Matice: 8× zatavovací M3 (Olimex NUT-M3-SINK, vnější průměr 5, délka 6,5), díry 4,6 mm, hloubka 8 mm. Stejné jako u krabičky v absolventské práci.
 
 ## Změřené rozměry
 
@@ -32,8 +33,9 @@ Po změně se díly přegenerují:
 
 ## Skládání
 
-1. Nasaď dupont kabely na piny.
-2. Polož Tang rohy na opěrky a Pico na kolíky.
-3. Přišroubuj překlady. Stačí s citem: překlad přes HDMI a překlady Pica stlačí desku o 0,3 mm, překlad u FPGA jen o 0,1 mm.
+1. Zatav matice do 8 sloupků, zarovnat s vrškem sloupku (vyčnívat smí nejvýš 0,5 mm).
+2. Nasaď dupont kabely na piny.
+3. Polož Tang rohy na opěrky a Pico na kolíky.
+4. Přišroubuj překlady. Stačí s citem: překlad přes HDMI a překlady Pica stlačí desku o 0,3 mm, překlad u FPGA jen o 0,1 mm.
 
 Náhledy jsou v `nahled/`.

@@ -15,3 +15,5 @@ hry/**
 # Stažené firmware: stáhne se znovu podle NAVOD.md; vlastní patch zůstává
 firmware/**/*.uf2
 firmware/**/*.fs
+# Python cache
+__pycache__/
