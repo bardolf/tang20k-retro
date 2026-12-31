@@ -90,7 +90,8 @@ def zive(js):
     print(f"\n{na} os, {nb} tlačítek. Hýbej páčkami a mačkej tlačítka (Ctrl+C konec):")
     while True:
         _, val, typ, num = struct.unpack("IhBB", os.read(fd, 8))
-        if typ & 0x02 and num < na: osy[num] = val
+        # počáteční stav os (0x80) přeskočit: před prvními daty z ovladače hlásí Linux minimum
+        if typ & 0x02 and not typ & 0x80 and num < na: osy[num] = val
         if typ & 0x01 and num < nb: tl[num] = val
         kriz = smer(osy[na-2], osy[na-1]) if na >= 6 else "-"
         radek = (f"levá páčka: {smer(osy[0], osy[1]):14} kříž: {kriz:14} "

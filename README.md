@@ -9,6 +9,7 @@ Jádra jsou [NanoMig](https://github.com/MiSTle-Dev/NanoMig) (Amiga) a [C64Nano]
 | Cesta | Co to je |
 |---|---|
 | [`NAVOD.md`](NAVOD.md) | postup krok za krokem: nahrání jader, firmware Pica, zapojení, microSD karta |
+| [`BOM.md`](BOM.md) | seznam dílů s cenami |
 | [`tang.sh`](tang.sh) | nahrávání do Tangu přes openFPGALoader (`./tang.sh` vypíše příkazy) |
 | [`docs/zapojeni_tang_pico.pdf`](docs/zapojeni_tang_pico.pdf) | zapojení Tang + Pico: pohled shora, zdola a kontrolní tabulka |
 | [`docs/pinout/`](docs/pinout/) | pinouty, rozměrový výkres Tangu a generátor PDF se zapojením |
@@ -16,6 +17,7 @@ Jádra jsou [NanoMig](https://github.com/MiSTle-Dev/NanoMig) (Amiga) a [C64Nano]
 | [`hello/`](hello/) | první test desky: běžící světlo na LEDkách, přeložené otevřeným toolchainem |
 | [`firmware/pico/microUSB-OTG.patch`](firmware/pico/microUSB-OTG.patch) | úprava FPGA-Companion pro USB přes vlastní micro-USB port Pica (OTG redukce) |
 | [`test/gamepad.py`](test/gamepad.py) | test gamepadu na Linuxu: pozná ho firmware Pica? A živě páčky a tlačítka |
+| [`test/hub_gamepad.py`](test/hub_gamepad.py) | test USB hubu a všech gamepadů najednou: co uvidí Amiga, limity Pica, výpadky |
 | [`hry/amiga/adf/README.md`](hry/amiga/adf/README.md) | volně dostupné diskety pro Amigu vhodné pro děti |
 
 ## Co v repozitáři není
